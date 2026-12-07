@@ -778,6 +778,19 @@ const backgrounds = [
       <rect x="-20" y="174" width="240" height="80" fill="#C9D1DE" />
     </g>`,
   },
+  // Thème Hanoucca : pour les familles qui ont choisi les contenus juifs
+  {
+    id: 'hanoucca', name: 'Soir de Hanoucca', short: 'Hanoucca', price: 150, religion: 'juif',
+    render: ({ id }) => html`<g>
+      <defs>${grad(`${id}-sky`, ['#1B2A6B', '#34508F'])}</defs>
+      ${frameRect('#F6E7CF')}
+      <rect x="60" y="0" width="80" height="96" rx="6" fill=${`url(#${id}-sky)`} stroke="#C98A5B" stroke-width="5" />
+      ${[[74, 18], [96, 34], [122, 14], [110, 64], [80, 60]].map(([x, y], i) => html`<path key=${i} d=${starPath(x, y, 3.4)} fill="#FFF3B0" />`)}
+      <path d="M-20 -30 Q40 -8 100 -30 Q160 -8 220 -30" stroke="#5E8DEB" stroke-width="3" fill="none" />
+      ${[[-4, -20], [40, -12], [100, -22], [160, -12], [204, -20]].map(([x, y], i) => html`<path key=${i} d=${starPath(x, y + 10, 6)} fill=${i % 2 ? '#FFFFFF' : '#5E8DEB'} />`)}
+      <rect x="-20" y="178" width="240" height="76" fill="#C98A5B" />
+    </g>`,
+  },
   // Le fond de fête de l'anniversaire : pas en boutique, la scène le prend d'elle-même le soir de la
   // fête et jusqu'au lendemain soir (domain.birthdayNow), sans toucher à la tenue de l'enfant
   {

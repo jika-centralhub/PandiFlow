@@ -7,9 +7,9 @@
 import { html, useState } from '../vendor/preact-htm.js';
 import { useStore, getState, toast } from '../lib/store.js';
 import * as actions from '../lib/actions.js';
-import { activeChildren, activeThemeEntry, pendingThemeEntry, themeOn, upcomingThemes, pastThemes, nextThemeStart, themeOverlaps, themeGiftOf, THEME_DAYS, THEME_GAP } from '../domain.js';
-import { toISODate, addDays, formatLong } from '../lib/dates.js';
-import { THEME_CATALOG, getTheme, suggestedTheme, GIFT_MAX, GIFT_CHOICES } from '../avatar/themes.js';
+import { activeChildren, activeThemeEntry, pendingThemeEntry, themeOn, upcomingThemes, pastThemes, nextThemeStart, themeOverlaps, themeGiftOf, religionOf, THEME_DAYS, THEME_GAP } from '../domain.js';
+import { toISODate, addDays, formatLong, daysBetween } from '../lib/dates.js';
+import { themesFor, getTheme, suggestedTheme, GIFT_MAX, GIFT_CHOICES } from '../avatar/themes.js';
 import { getItem } from '../avatar/items.js';
 import { hasArt, artSrc } from '../avatar/art.js';
 import { Avatar } from '../avatar/Avatar.js';
@@ -57,14 +57,19 @@ export function ThemeParent() {
   const waiting = pendingThemeEntry(s.settings, today);
   const upcoming = upcomingThemes(s.settings, today);
   const suggested = nextThemeStart(s.settings, today);
-  const [themeId, setThemeId] = useState(() => suggestedTheme(s.settings.themes));
+  const religion = religionOf(s.settings);
+  const catalog = themesFor(religion);
+  const [themeId, setThemeId] = useState(() => suggestedTheme(s.settings.themes, religion));
   const doneIds = new Set((Array.isArray(s.settings.themes) ? s.settings.themes : []).map((t) => t.theme));
   const [start, setStart] = useState(suggested);
-  const end = addDays(start, THEME_DAYS - 1);
+  // la durée du thème choisi (Hanoucca : 8 soirs, comme la fête ; les autres : une semaine)
+  const theme = getTheme(themeId);
+  const end = theme?.endFor?.(start) || addDays(start, (theme?.days || THEME_DAYS) - 1);
+  const days = daysBetween(start, end) + 1;
   const clash = start < today || themeOverlaps(s.settings, start, end);
 
   function launch() {
-    const res = actions.launchTheme(themeId, start);
+    const res = actions.launchTheme(themeId, start, days);
     if (res.error) {
       sfx.error();
       toast(res.error, 'error');
@@ -73,7 +78,7 @@ export function ThemeParent() {
     sfx.sparkle();
     toast(start === today ? `Le thème ${getTheme(themeId).name} ${getTheme(themeId).emoji} est annoncé aux enfants sur l’écran de la routine : lancez-le avec eux` : `Thème programmé ${period(res.entry)} : il sera annoncé aux enfants le premier jour`);
     setStart(nextThemeStart(getState().settings, today));
-    setThemeId(suggestedTheme(getState().settings.themes));
+    setThemeId(suggestedTheme(getState().settings.themes, religion));
   }
 
   function stop(t) {
@@ -123,10 +128,10 @@ export function ThemeParent() {
       })}</div>`}
 
     <h3 class="section-title" style="color:var(--ink);margin-top:20px">Lancer un thème</h3>
-    <div class="theme-catalog">${THEME_CATALOG.map((t) => html`<${CatalogCard} key=${t.id} theme=${t} on=${themeId === t.id} done=${doneIds.has(t.id)} onPick=${() => { sfx.tap(); setThemeId(t.id); }} />`)}</div>
+    <div class="theme-catalog">${catalog.map((t) => html`<${CatalogCard} key=${t.id} theme=${t} on=${themeId === t.id} done=${doneIds.has(t.id)} onPick=${() => { sfx.tap(); setThemeId(t.id); }} />`)}</div>
     <div class="row" style="margin-top:10px">
       <span class="emoji">📅</span>
-      <div class="grow"><div class="title">À partir du</div><div class="meta">${THEME_DAYS} jours, jusqu’au ${formatLong(end)}. Une semaine sur deux : le prochain peut commencer le ${formatLong(suggested)}.</div></div>
+      <div class="grow"><div class="title">À partir du</div><div class="meta">${days} jours, jusqu’au ${formatLong(end)}. Une semaine sur deux : le prochain peut commencer le ${formatLong(suggested)}.</div></div>
       <input class="input time-input" type="date" value=${start} min=${today} onChange=${(e) => e.target.value && setStart(e.target.value)} />
       <button class="p-btn primary" disabled=${clash} onClick=${launch}>${start === today ? '🚀 Lancer' : '📅 Programmer'}</button>
     </div>

@@ -287,6 +287,27 @@
       "prompt": "A small child's toy fire extinguisher standing upright, seen from the front with a slight three-quarter angle: a glossy cherry-red cylinder, a black handle and lever on top, a round silver pressure gauge, a short black hose with a black nozzle hanging down along its side. No spray. No writing on it."
     },
     {
+      "id": "toupie",
+      "size": "1024x1024",
+      "quality": "high",
+      "key": "green",
+      "prompt": "A child's wooden Hanukkah spinning top (a dreidel) standing on its point, seen from the front with a slight three-quarter angle: a chunky four-sided top painted glossy royal blue with silver-white edges and a short round handle on top, a few small silver stars painted on its sides. No letters and no writing anywhere."
+    },
+    {
+      "id": "beignets",
+      "size": "1024x1024",
+      "quality": "high",
+      "key": "green",
+      "prompt": "A small round white plate with four round fluffy golden jelly doughnuts (sufganiyot) dusted with powdered sugar, each with a little dot of red strawberry jam on top, seen from the front with a slight three-quarter angle."
+    },
+    {
+      "id": "pieces_chocolat",
+      "size": "1024x1024",
+      "quality": "high",
+      "key": "green",
+      "prompt": "A small open royal-blue mesh pouch with a little pile of chocolate coins wrapped in shiny gold foil spilling out in front of it, seen from the front with a slight three-quarter angle. The coins have a plain raised rim and nothing printed on them: no letters, no numbers and no writing."
+    },
+    {
       "id": "cabane",
       "size": "1024x1536",
       "quality": "high",
@@ -348,6 +369,13 @@
       "quality": "high",
       "key": "green",
       "prompt": "A Torah scroll standing upright, seen from the front: dressed in a deep royal-blue velvet mantle embroidered in gold with a small crown and a Star of David (no letters), two polished wooden handles sticking out below the mantle, and on top two silver rimonim crowns with tiny golden bells. No writing anywhere."
+    },
+    {
+      "id": "hanoukia",
+      "size": "1536x1024",
+      "quality": "high",
+      "key": "green",
+      "prompt": "A Hanukkah menorah (a hanukkiah) for a family, seen straight from the front: a shiny polished golden-brass candelabrum on a small round base, with eight candle holders in one straight row at the same height and a ninth holder raised higher in the middle (the shamash), each holder holding one plain white candle with a black wick. The candles are NOT lit: no flame, no smoke, no glow. Simple elegant rounded shape. No Star of David, no letters and no writing anywhere."
     },
     {
       "id": "kippa_velours",
@@ -966,6 +994,14 @@
       "quality": "high",
       "key": "none",
       "prompt": "A sunny friendly toy-like rugby field for children, environment only, like an empty film set waiting for its characters: a bright lush striped lawn with white lines, tall white H-shaped rugby goal posts with soft padded bases at the back, small chunky stands with colorful seats (all empty), little red and blue pennant flags (no symbols), round trees behind, a big blue sky with puffy clouds, and a flat empty lawn in the lower part. No ball, no players, no people, no writing, no logo."
+    },
+    {
+      "id": "fond_hanoucca",
+      "style": "scenery",
+      "size": "1024x1536",
+      "quality": "high",
+      "key": "none",
+      "prompt": "A warm cozy family living room on a winter evening during Hanukkah, environment only, like an empty film set waiting for its characters: blue and silver paper garlands and a few hanging blue and white paper stars, a big window showing a deep blue night sky with stars above snowy rooftops, a wooden sideboard with a few blue spinning tops and a plate of jelly doughnuts, warm soft lamplight, and a flat empty wooden floor in the lower part. No menorah, no candles, no people, no writing."
     }
   ]
 }

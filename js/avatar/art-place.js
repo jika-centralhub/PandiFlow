@@ -157,6 +157,10 @@ export const PLACE = {
   ustensiles: { cx: 42, bottom: 178, h: 56, shadow: 26 },
   gateau_etages: { cx: 40, bottom: 178, h: 74, shadow: 20 },
   extincteur: { cx: 40, bottom: 178, h: 66, shadow: 14 },
+  // Thème Hanoucca
+  toupie: { cx: 40, bottom: 178, h: 50, shadow: 12 },
+  beignets: { cx: 42, bottom: 178, h: 40, shadow: 26 },
+  pieces_chocolat: { cx: 40, bottom: 178, h: 40, shadow: 24 },
 
   // --- Le jardin de la fratrie ---
   cabane: { cx: 170, bottom: 178, h: 178, shadow: 40 },
@@ -253,6 +257,7 @@ export const PLACE = {
   cuisine: { img: 'fond_cuisine', cover: FRAME },
   commissariat: { img: 'fond_commissariat', cover: FRAME },
   caserne: { img: 'fond_caserne', cover: FRAME },
+  hanoucca: { img: 'fond_hanoucca', cover: FRAME },
   // Décors de sport
   stade_foot: { img: 'fond_stade_foot', cover: FRAME },
   terrain_basket: { img: 'fond_basket', cover: FRAME },

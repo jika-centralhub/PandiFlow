@@ -19,7 +19,7 @@ const imgOf = (item) => {
 // qui le rend reconnaissable (bâtiment, horizon), réglée à l'œil sur chaque image
 const BANNER_Y = {
   fond_chambre: '35%', fond_espace: '42%', fond_foret: '45%', fond_chateau: '38%', fond_ocean: '45%', fond_plage: '47%',
-  fond_arcenciel: '35%', fond_chateau_fort: '38%', fond_farwest: '33%', fond_cuisine: '36%', fond_commissariat: '45%', fond_caserne: '55%',
+  fond_arcenciel: '35%', fond_chateau_fort: '38%', fond_farwest: '33%', fond_cuisine: '36%', fond_commissariat: '45%', fond_caserne: '55%', fond_hanoucca: '40%',
 };
 
 // Le décor acheté par l'enfant, s'il a son image (pendant un thème, seuls les décors du thème restent portés)

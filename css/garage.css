@@ -87,6 +87,13 @@
 .act-crackle .flame { scale: 1.7; animation-duration: .08s; }
 .act-bird, .act-splash { animation: act-drum 1.2s ease-in-out; }
 .act-star { animation: act-shine 1.8s ease-in-out; }
+/* La toupie de Hanoucca tourne sur sa pointe (une image plate qui tourne : elle se retourne très vite) et vacille en ralentissant */
+.act-spin { transform-origin: 50% 100%; animation: act-spin 1.6s cubic-bezier(.2, .6, .4, 1); }
+@keyframes act-spin {
+  0% { transform: scaleX(1) rotate(0); } 8% { transform: scaleX(-1) rotate(0); } 16% { transform: scaleX(1) rotate(0); } 24% { transform: scaleX(-1) rotate(0); }
+  32% { transform: scaleX(1) rotate(0); } 42% { transform: scaleX(-1) rotate(2deg); } 54% { transform: scaleX(1) rotate(-3deg); } 68% { transform: scaleX(-1) rotate(5deg); }
+  84% { transform: scaleX(1) rotate(-8deg); } 100% { transform: scaleX(1) rotate(0); }
+}
 
 /* Petits effets des numéros */
 .gs-shooting { animation: gs-shoot 1.6s ease-out both; }

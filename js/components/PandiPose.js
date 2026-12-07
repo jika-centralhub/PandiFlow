@@ -16,7 +16,7 @@ export const POSES_BASE = BASE;
 export const loadPoses = () => (loading ||= fetch(`${BASE}poses.json`).then((r) => r.json()).then((c) => (catalog = c)));
 
 // La coiffe du thème (la tenue des thèmes de js/mascot/themeLook.js) ; le chapeau d'anniversaire n'a pas d'image
-const HATS = { antennes: 'espace', chapeau_magicien: 'magicien', masque_plongee: 'plongeur', heaume: 'chevalier', cowboy: 'cowboy', toque: 'cuisinier', casquette_police: 'policier', casque_pompier: 'pompier' };
+const HATS = { antennes: 'espace', chapeau_magicien: 'magicien', masque_plongee: 'plongeur', heaume: 'chevalier', cowboy: 'cowboy', toque: 'cuisinier', casquette_police: 'policier', casque_pompier: 'pompier', toupie_chapeau: 'hanoucca' };
 // Les numéros de la 3D sans pose à eux
 // (danse : la pose de la fête d'anniversaire, en tenue de fête ; tant que son image manque, bravo)
 const ALIAS = { coucou: 'idle', danse: 'bravo', reveil: 'lever', coucher: 'dodo', auLit: 'endormi', panique: 'idle', alarme: 'bravo' };
@@ -67,7 +67,8 @@ export function PandiPose({ act = 'idle', ctx = {}, active = true, class: cls = 
   const p = catalog.poses[name];
   const [FW, FH] = catalog.frame;
   const look = themeLookFor(eveningDate());
-  const hat = p.tete && (HATS[look?.tete] || HATS[look?.yeux]);
+  // (une coiffe dont l'image n'est pas encore faite : Pandi reste tête nue)
+  const hat = p.tete && [HATS[look?.tete], HATS[look?.yeux]].find((h) => h && catalog.coiffes[h]);
   const t = p.tete;
   const hatH = hat ? t.w * catalog.coiffes[hat].ratio * (FW / FH) : 0;
   return html`<div class=${`pp pp-${name} ${active ? '' : 'pp-pause'} ${cls}`} style=${{ aspectRatio: `${FW} / ${FH}` }} role="img" aria-label=${label}>

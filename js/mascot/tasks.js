@@ -16,12 +16,14 @@ const RULES = [
   [/toilette|pipi|\bwc\b|mains/, 'mains'],
   [/coiff|cheveux|peigne/, 'coiffer'],
   [/chaussure|manteau|veste|basket|blouson|bottes/, 'chaussures'],
+  [/hanouk|hanouc|menora|bougie/, 'hanoukia'],
 ];
 const EMOJI = {
   '🪥': ['dents'], '🛁': ['douche'], '🚿': ['douche'], '🧼': ['mains'], '🍽': ['manger'], '🍝': ['manger'], '🍲': ['manger'],
   '🥣': ['manger', { variant: 'cereales' }], '👕': ['habiller'], '👚': ['habiller'], '🎒': ['cartable'], '📖': ['lecture'], '📚': ['lecture'],
   '🧸': ['ranger'], '🧹': ['ranger'], '🛏': ['dodo'], '😴': ['dodo'], '🌙': ['dodo'], '⏰': ['lever'], '🚽': ['mains'],
   '🪮': ['coiffer'], '💇': ['coiffer'], '👟': ['chaussures'], '🧥': ['chaussures'], '🥾': ['chaussures'],
+  '🕎': ['hanoukia'], '🕯': ['hanoukia'],
 };
 
 export function actForTask(task) {

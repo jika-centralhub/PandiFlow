@@ -6,6 +6,8 @@
 // garage (sol à y = 178), avec leur hauteur réelle en cm (real) pour être à l'échelle de l'enfant.
 import { html } from '../vendor/preact-htm.js';
 import { starPath, grad, GOLD, SILVER, sparkle } from './draw.js';
+import { hanouccaNight } from '../lib/hanoucca.js';
+import { eveningDate } from '../lib/dates.js';
 
 // Étoile de David (hexagramme plein) ; r = rayon des pointes
 export const davidStar = (cx, cy, r) => starPath(cx, cy, r, r * 0.577, 6);
@@ -215,7 +217,39 @@ const JUDAICA = [
       </g>`;
     },
   },
+  // Thème Hanoucca : ses bougies s'allument selon le soir de la fête (une de plus chaque soir, placées de
+  // droite à gauche, et le chamach), éteintes le reste de l'année (voir hanoukiaFlames)
+  {
+    id: 'hanoukia', act: 'light', sound: 'chime', name: 'Hanoukia', price: 120, real: 30, drawH: 62, box: '0 104 80 78',
+    render: ({ id }) => {
+      const xs = [8, 16, 24, 32, 48, 56, 64, 72];
+      return html`<g>
+        <defs>${grad(`${id}-hk`, GOLD)}<radialGradient id=${`${id}-glow`}><stop offset="0%" stop-color="#FFE9A0" stop-opacity="0.85" /><stop offset="100%" stop-color="#FFE9A0" stop-opacity="0" /></radialGradient></defs>
+        <ellipse cx="40" cy="176" rx="16" ry="4" fill=${`url(#${id}-hk)`} stroke="#B8860B" stroke-width="0.8" />
+        <path d="M37 174 L38 146 L42 146 L43 174 Z" fill=${`url(#${id}-hk)`} stroke="#B8860B" stroke-width="0.8" />
+        <path d="M8 138 C10 150 30 152 40 150 C50 152 70 150 72 138" fill="none" stroke=${`url(#${id}-hk)`} stroke-width="3" />
+        <path d="M40 150 L40 124" stroke=${`url(#${id}-hk)`} stroke-width="3" />
+        ${xs.map((x) => html`<g key=${x}><rect x=${x - 3} y="136" width="6" height="3" rx="1" fill=${`url(#${id}-hk)`} /><rect x=${x - 1.8} y="124" width="3.6" height="12" rx="0.8" fill="#FFFBF0" stroke="#E6DEC8" stroke-width="0.5" /></g>`)}
+        <rect x="37" y="122" width="6" height="3" rx="1" fill=${`url(#${id}-hk)`} /><rect x="38.2" y="110" width="3.6" height="12" rx="0.8" fill="#FFFBF0" stroke="#E6DEC8" stroke-width="0.5" />
+        ${hanoukiaFlames({ id }, [...xs.map((x) => [x, 124]), [40, 110]], 0.42)}
+      </g>`;
+    },
+  },
 ].map((it) => ({ ...it, slot: 'judaica', rayon: 'judaica', garage: true }));
+
+// Les flammes de la hanoukia ce soir : tips = le haut des 8 bougies de gauche à droite, puis le chamach.
+// Chaque soir on ajoute une bougie à droite et on les allume (le chamach d'abord) : les n bougies de droite brûlent.
+export function hanoukiaFlames(ctx, tips, k = 0.5) {
+  const n = hanouccaNight(eveningDate());
+  if (!n) return null;
+  const lit = [...tips.slice(8 - n, 8), tips[8]];
+  return html`<g>${lit.map(([x, y], i) => html`<g key=${i}>
+    <circle class="candle-glow" cx=${x} cy=${y - 5 * k * 2} r=${16 * k} fill=${`url(#${ctx.id}-glow)`} />
+    <g transform=${`translate(${x} ${y}) scale(${k})`}><g class="candle-flame" style=${{ animationDelay: `${-(i % 3) * 0.3}s` }}>
+      <path d="M0 -24 C7 -14 7 -4 0 0 C-7 -4 -7 -14 0 -24 Z" fill="#FFB13B" />
+      <path d="M0 -15 C3.6 -9 3.4 -3 0 -1 C-3.4 -3 -3.6 -9 0 -15 Z" fill="#FFF6C8" /></g></g>
+  </g>`)}</g>`;
+}
 
 export const JUDAICA_WEAR = { hats: KIPPAS, outfits: [TALIT] };
 export const JUDAICA_ITEMS = JUDAICA;

@@ -6,6 +6,7 @@
 // Règles du panel : pas de compte à rebours, pas de « dernier jour », pas de compteur de collection.
 import { getItem, offeredTo, shopItems } from './items.js';
 import { sexOf, themeOn, themeDay } from '../domain.js';
+import { hanouccaEnd } from '../lib/hanoucca.js';
 
 export const GIFT_MAX = 60; // le cadeau d'entrée vaut 60 pandi au plus, quel que soit l'âge
 export const GIFT_CHOICES = 3;
@@ -262,16 +263,59 @@ export const THEME_CATALOG = [
       ],
     },
   },
+  // Hanoucca : seulement pour les familles qui ont choisi les contenus juifs (religion) ; 8 soirs, comme la
+  // fête. Pendant le thème, chaque enfant a la tâche « Allumer la hanoukia » en tête de sa soirée (task :
+  // ajoutée quand le thème commence, archivée à la fin, voir actions.ensureThemeTasks)
+  {
+    id: 'hanoucca',
+    name: 'Hanoucca',
+    emoji: '🕎',
+    color: '#2F6FE0',
+    religion: 'juif',
+    days: 8,
+    // lancé pendant la fête, il s'arrête avec elle (au 8e soir)
+    endFor: hanouccaEnd,
+    intro: 'Pandi allume les lumières de Hanoucca avec vous ! Un cadeau pour chacun, pour commencer.',
+    items: ['pieces_chocolat', 'toupie', 'beignets', 'hanoukia', 'hanoucca'],
+    gifts: ['pieces_chocolat', 'toupie', 'beignets'],
+    pandi: { tete: 'toupie_chapeau' },
+    scene: 'fond_hanoucca',
+    task: { title: 'Allumer la hanoukia', emoji: '🕎', routine: 'soir' },
+    facts: {
+      matin: [
+        { emoji: '🕎', text: 'La hanoukia a neuf branches : huit pour les huit soirs de Hanoucca, et une un peu à part, le chamach, qui sert à allumer les autres.' },
+        { emoji: '🫒', text: 'On raconte qu’au Temple de Jérusalem, il ne restait qu’une toute petite fiole d’huile, de quoi éclairer un seul jour. Elle a brillé pendant huit jours !' },
+        { emoji: '🛡️', text: 'Les Maccabim étaient un petit groupe très courageux : ils ont défendu le droit du peuple juif de vivre selon ses traditions.' },
+        { emoji: '🍩', text: 'À Hanoucca, on mange des choses cuites dans l’huile, en souvenir de la petite fiole : des beignets à la confiture (soufganiyot) et des galettes de pommes de terre (latkes).' },
+        { emoji: '🪀', text: 'Sur la toupie de Hanoucca, il y a quatre lettres : ce sont les premières lettres de « Un grand miracle a eu lieu là-bas ». En Israël, une lettre change : « … a eu lieu ici » !' },
+        { emoji: '🪙', text: 'À Hanoucca, on offre souvent des pièces aux enfants : de vraies petites pièces, ou des pièces en chocolat !' },
+        { emoji: '🪟', text: 'On pose souvent la hanoukia près de la fenêtre, pour que tout le monde dans la rue voie sa lumière.' },
+      ],
+      soir: [
+        { emoji: '🕯️', text: 'Chaque soir, on allume une bougie de plus : une le premier soir, deux le deuxième… et huit le dernier soir !' },
+        { emoji: '👉', text: 'On place les bougies de droite à gauche, mais on les allume en commençant par la nouvelle, celle de gauche.' },
+        { emoji: '🌙', text: 'Les bougies de Hanoucca doivent brûler au moins une demi-heure après la tombée de la nuit.' },
+        { emoji: '🎶', text: 'Après l’allumage, on chante souvent « Maoz Tsour », une chanson pour dire merci.' },
+        { emoji: '🪀', text: 'Au jeu de la toupie, chaque lettre veut dire quelque chose : on gagne tout, on gagne la moitié, on ne gagne rien, ou on remet un jeton.' },
+        { emoji: '💡', text: 'Hanoucca veut dire « inauguration » : on a rallumé la lumière du Temple après l’avoir nettoyé et réparé.' },
+        { emoji: '❄️', text: 'Hanoucca tombe en hiver, quand les nuits sont les plus longues : ses lumières éclairent les soirs les plus sombres de l’année.' },
+      ],
+    },
+  },
 ];
 
-// Le thème à proposer en premier dans le menu des parents : le premier du catalogue qui n'a encore
+// Les thèmes qu'une famille peut lancer : les thèmes religieux seulement si elle a choisi ces contenus
+export const themesFor = (religion = null) => THEME_CATALOG.filter((t) => !t.religion || t.religion === religion);
+
+// Le thème à proposer en premier dans le menu des parents : le premier de ses thèmes qui n'a encore
 // jamais été lancé (ni passé, ni programmé), sinon celui qui a eu lieu il y a le plus longtemps
-export function suggestedTheme(themes) {
+export function suggestedTheme(themes, religion = null) {
   const list = Array.isArray(themes) ? themes : [];
+  const catalog = themesFor(religion);
   const last = (id) => list.filter((t) => t.theme === id).reduce((m, t) => (String(t.start) > m ? String(t.start) : m), '');
-  const never = THEME_CATALOG.find((t) => !last(t.id));
+  const never = catalog.find((t) => !last(t.id));
   if (never) return never.id;
-  return [...THEME_CATALOG].sort((a, b) => last(a.id).localeCompare(last(b.id)))[0].id;
+  return [...catalog].sort((a, b) => last(a.id).localeCompare(last(b.id)))[0].id;
 }
 
 export const getTheme = (id) => THEME_CATALOG.find((t) => t.id === id) || null;

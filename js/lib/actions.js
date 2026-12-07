@@ -83,6 +83,7 @@ export async function reload() {
   markSeen();
   ensureThemePhotos();
   ensureThemeOutfits();
+  ensureThemeTasks();
   syncAges();
 }
 
@@ -447,15 +448,16 @@ export function archiveChild(childId, archived = true) {
 }
 
 // --- Tâches ----------------------------------------------------------------------------
-export function addTask({ title, emoji, days, childIds, routine = 'soir' }) {
+// id et sort : pour une tâche de thème (identifiant tiré du thème, placée en tête de la soirée)
+export function addTask({ title, emoji, days, childIds, routine = 'soir', id = null, sort = null }) {
   const s = getState();
   const task = {
-    id: uid(),
+    id: id || uid(),
     family_id: familyId(),
     title,
     emoji,
     days: days || [0, 1, 2, 3, 4, 5, 6],
-    sort: Math.max(-1, ...s.tasks.map((t) => t.sort ?? 0)) + 1,
+    sort: sort ?? Math.max(-1, ...s.tasks.map((t) => t.sort ?? 0)) + 1,
     active: true,
     archived: false,
     routine,
@@ -562,11 +564,16 @@ export function launchTheme(themeId, start, days = domain.THEME_DAYS) {
 // Le parent a décidé devant les enfants : lancé, le thème commence (on garde leur tenue de côté) ; sinon il est annulé
 export function answerTheme(id, yes) {
   listOp('themes', { type: yes ? 'agree' : 'decline', id, at: new Date().toISOString() });
-  if (yes) ensureThemeOutfits();
+  if (yes) {
+    ensureThemeOutfits();
+    ensureThemeTasks();
+  }
 }
 
 export function stopTheme(id) {
   const entry = (getState().settings.themes || []).find((t) => t.id === id);
+  // sa tâche (Hanoucca : allumer la hanoukia) quitte la routine tout de suite
+  if (entry && getTheme(entry.theme)?.task) retireThemeTask(entry);
   listOp('themes', { type: 'stop', id, today: toISODate(new Date()) });
   // Arrêté le jour même où il a commencé, le thème disparaît : on rend tout de suite les tenues gardées
   if (entry && !(getState().settings.themes || []).some((t) => t.id === id)) {
@@ -625,6 +632,31 @@ export function ensureThemeOutfits() {
     }
   }
   for (const k of kids) holdOutfit(k.id);
+}
+
+// La tâche d'un thème (ex. Hanoucca : « Allumer la hanoukia »). Quand le thème commence (lancé par un
+// parent), elle s'ajoute en tête de la routine de chaque enfant ; une fois le thème fini, elle est archivée
+// (ses notes et les pandi gagnés restent). Son identifiant est tiré de celui du thème : deux téléphones qui
+// l'ajoutent en même temps écrivent la même tâche, jamais deux.
+const themeTaskId = (entryId) => `7a5c${String(entryId).slice(4)}`;
+
+function retireThemeTask(entry) {
+  const task = getState().tasks.find((t) => t.id === themeTaskId(entry.id));
+  if (task && !task.archived) archiveTask(task.id);
+}
+
+export function ensureThemeTasks() {
+  const s = getState();
+  if (s.status !== 'ready' || !s.family) return;
+  const today = toISODate(new Date());
+  for (const t of domain.pastThemes(s.settings, today)) if (getTheme(t.theme)?.task) retireThemeTask(t);
+  const entry = domain.activeThemeEntry(s.settings, today);
+  const spec = entry && getTheme(entry.theme)?.task;
+  if (!spec || s.tasks.some((t) => t.id === themeTaskId(entry.id))) return;
+  const kids = domain.activeChildren(s.children).map((k) => k.id);
+  if (!kids.length) return;
+  const sorts = s.tasks.filter((t) => !t.archived && domain.routineOf(t) === spec.routine).map((t) => t.sort ?? 0);
+  addTask({ title: spec.title, emoji: spec.emoji, routine: spec.routine, childIds: kids, id: themeTaskId(entry.id), sort: Math.min(0, ...sorts) - 1 });
 }
 
 function holdOutfit(childId) {

@@ -589,6 +589,30 @@ const GEAR = [
       <circle cx="40" cy="134" r="5" fill="#E9EEF5" stroke="#6B7486" stroke-width="1.4" />
       <path d="M52 122 C64 128 62 156 56 166" stroke="#2B2B33" stroke-width="3" fill="none" stroke-linecap="round" /></g>`,
   },
+  // --- Thème Hanoucca (js/avatar/themes.js) : pour les familles qui ont choisi les contenus juifs ---
+  {
+    id: 'toupie', act: 'spin', sound: 'whoosh', name: 'Toupie de Hanoucca', short: 'Toupie', price: 30, religion: 'juif', box: '14 112 52 72',
+    render: () => html`<g>${shadow(40, 12)}
+      <rect x="37" y="114" width="6" height="12" rx="2" fill="#2E5BB8" />
+      <path d="M26 126 L54 126 L54 150 L40 176 L26 150 Z" fill="#2F6FE0" stroke="#1E4FA8" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M26 126 L54 126 L54 132 L26 132 Z" fill="#E9EEF5" />
+      <path d=${starPath(40, 141, 5)} fill="#E9EEF5" /></g>`,
+  },
+  {
+    id: 'beignets', act: 'shine', sound: 'sparkle', name: 'Beignets de Hanoucca', short: 'Beignets', price: 40, religion: 'juif', box: '6 132 72 52',
+    render: () => html`<g>${shadow(40, 26)}
+      <ellipse cx="40" cy="172" rx="30" ry="6" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.4" />
+      ${[[26, 160], [54, 160], [40, 152]].map(([x, y]) => html`<g key=${x}><ellipse cx=${x} cy=${y} rx="11" ry="8" fill="#E0A85A" stroke="#B87A3A" stroke-width="1.2" />
+        <path d=${`M${x - 8} ${y - 3} Q${x} ${y - 9} ${x + 8} ${y - 3}`} stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.85" />
+        <circle cx=${x} cy=${y - 4} r="2.4" fill="#D62B3A" /></g>`)}</g>`,
+  },
+  {
+    id: 'pieces_chocolat', act: 'shine', sound: 'sparkle', name: 'Pièces en chocolat', short: 'Pièces', price: 20, religion: 'juif', box: '8 132 66 52',
+    render: () => html`<g>${shadow(40, 24)}
+      <path d="M20 174 L22 146 Q34 138 46 146 L48 174 Z" fill="#2F5FC4" opacity="0.85" />
+      ${[[50, 170], [60, 168], [55, 161], [36, 172]].map(([x, y], i) => html`<g key=${i}><ellipse cx=${x} cy=${y} rx="7" ry="6" fill="#FFD23F" stroke="#C99A12" stroke-width="1.2" />
+        <ellipse cx=${x} cy=${y} rx="4.4" ry="3.6" fill="none" stroke="#E0A100" stroke-width="0.8" /></g>`)}</g>`,
+  },
 ];
 
 // --- Le jardin de la fratrie : gros objets partagés, achetés avec la cagnotte commune -------------------
