@@ -3,7 +3,7 @@
 // Valeurs de départ mesurées sur les dessins, puis ajustées à l'œil sur chaque image.
 import { html } from '../vendor/preact-htm.js';
 import { sparkle } from './draw.js';
-import { letters } from './judaica.js';
+import { letters, hanoukiaFlames } from './judaica.js';
 import { getState } from '../lib/store.js';
 import { ageOf } from '../domain.js';
 import { garageSfx } from '../lib/sounds.js';
@@ -51,6 +51,9 @@ const cakeFlames = () => html`<g class="gc-cake" onClick=${blowCandles}>
   ${CAKE_TIPS.map(([x, y]) => html`<g key=${x} class="gc-flame">${flame(x, y, 0.22)}</g>`)}
   <g class="gc-smoke">${CAKE_TIPS.map(([x, y], i) => html`<circle key=${x} cx=${x} cy=${y - 4} r="2.4" fill="#ECE8F6" style=${{ animationDelay: `${i * 0.06}s` }} />`)}</g>
 </g>`;
+
+// Le haut des mèches de la hanoukia (image 3D), dans le repère de son dessin
+const HANOUKIA_TIPS = [[9.2, 124], [16.7, 124], [24.1, 124], [31.8, 124], [48.8, 124], [56.3, 124], [63.8, 124], [71.2, 124], [40.2, 118.4]];
 
 // Le fil du cerf-volant, du sol jusqu'à lui
 const kiteString = html`<path d="M40 176 C30 140 62 108 54 62" stroke="#6B7486" stroke-width="1.2" fill="none" />`;
@@ -174,6 +177,8 @@ export const PLACE = {
   tehilim: { cx: 40, bottom: 178, h: 26, shadow: 9, over: () => letters(40, 152, ['♪', '♫', '♪']) },
   houmash: { cx: 40.5, bottom: 178, h: 40, shadow: 13, over: () => letters(42, 136, ['ב', 'ש', 'ת']) },
   bougies_chabbat: { cx: 40, bottom: 178, h: 64, shadow: 20, over: (ctx) => candles(ctx, [[34.4, 115], [45.2, 115]]) },
+  // la hanoukia : les flammes du soir de Hanoucca, au bout des 8 bougies (de gauche à droite) puis du chamach
+  hanoukia: { cx: 40, bottom: 178, h: 60, shadow: 22, over: (ctx) => hanoukiaFlames(ctx, HANOUKIA_TIPS, 0.2) },
   sefer_torah: { cx: 40, bottom: 178, h: 120, shadow: 18, over: () => html`<g class="torah-sparkles">${sparkle(10, 74, 5, 'tw', 0.2)}${sparkle(70, 70, 4, 'tw', 0.9)}${sparkle(68, 120, 3.4, 'tw', 1.4)}</g>` },
 
   // --- Chapeaux (haut du crâne à y = 26) ---

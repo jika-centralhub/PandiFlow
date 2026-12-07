@@ -49,6 +49,7 @@ const FX = {
   mains: [['bulle', '', 36, 50, 0], ['bulle', '', 62, 52, 0.6], ['bulle', '', 48, 44, 1.2]],
   lever: [['etoile', '✨', 20, 8, 0], ['etoile', '✨', 80, 6, 0.8]],
   danse: [['coeur', '🎉', 14, 30, 0], ['coeur', '🎈', 82, 24, 0.7], ['coeur', '🎉', 76, 50, 1.4], ['coeur', '🎈', 20, 56, 2.1]],
+  hanoukia: [['lueur', '', 51.9, 43, 0], ['etoile', '✨', 10, 46, 0.4], ['etoile', '✨', 84, 40, 1.1]],
 };
 
 export function PandiPose({ act = 'idle', ctx = {}, active = true, class: cls = '', label = 'Pandi le panda' }) {

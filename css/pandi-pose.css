@@ -14,7 +14,7 @@
 
 /* ce que fait tout le corps */
 .pp-dents .pp-tout, .pp-lecture .pp-tout, .pp-calin .pp-tout, .pp-idle .pp-tout, .pp-mains .pp-tout,
-.pp-ok .pp-tout, .pp-coiffer .pp-tout, .pp-manger .pp-tout, .pp-cereales .pp-tout, .pp-pancarte .pp-tout { animation: pp-balance 2.6s ease-in-out infinite alternate; }
+.pp-ok .pp-tout, .pp-coiffer .pp-tout, .pp-manger .pp-tout, .pp-cereales .pp-tout, .pp-pancarte .pp-tout, .pp-hanoukia .pp-tout { animation: pp-balance 2.6s ease-in-out infinite alternate; }
 .pp-cartable .pp-tout, .pp-chaussures .pp-tout, .pp-habiller .pp-tout, .pp-pyjama .pp-tout, .pp-ranger .pp-tout { animation: pp-sautille .9s ease-in-out infinite; }
 .pp-dodo .pp-tout, .pp-endormi .pp-tout, .pp-sieste .pp-tout { animation: pp-dort 3.8s ease-in-out infinite; }
 .pp-lever .pp-tout { animation: pp-etire 2.6s ease-in-out infinite; }
@@ -70,6 +70,10 @@
 .pp-coeur { animation: pp-monte 2.7s ease-out infinite; }
 .pp-etoile { animation: pp-scintille 1.5s ease-out infinite; }
 .pp-note { animation: pp-monte 2.2s ease-out infinite; }
+/* la lueur de la bougie que Pandi tient pour allumer la hanoukia (posée par son centre) */
+.pp-lueur { width: 26cqw; height: 26cqw; margin: -13cqw 0 0 -13cqw; border-radius: 50%; opacity: .8;
+  background: radial-gradient(closest-side, rgba(255, 230, 150, .6), rgba(255, 200, 100, .22) 55%, rgba(255, 190, 80, 0)); animation: pp-lueur 1.1s ease-in-out infinite alternate; }
+@keyframes pp-lueur { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
 .pp-bulle { width: 7cqw; height: 7cqw; border-radius: 50%; animation: pp-bulle 2s ease-out infinite;
   background: radial-gradient(circle at 32% 30%, #fff 0 18%, rgba(255, 255, 255, .25) 30%, rgba(190, 225, 255, .25) 70%, rgba(150, 200, 255, .55) 100%); box-shadow: inset 0 0 0 1px rgba(150, 200, 255, .7); }
 @keyframes pp-zz { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(40%, -160%) scale(1.15); opacity: 0; } }

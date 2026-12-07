@@ -224,7 +224,7 @@ const JUDAICA = [
     render: ({ id }) => {
       const xs = [8, 16, 24, 32, 48, 56, 64, 72];
       return html`<g>
-        <defs>${grad(`${id}-hk`, GOLD)}<radialGradient id=${`${id}-glow`}><stop offset="0%" stop-color="#FFE9A0" stop-opacity="0.85" /><stop offset="100%" stop-color="#FFE9A0" stop-opacity="0" /></radialGradient></defs>
+        <defs>${grad(`${id}-hk`, GOLD)}</defs>
         <ellipse cx="40" cy="176" rx="16" ry="4" fill=${`url(#${id}-hk)`} stroke="#B8860B" stroke-width="0.8" />
         <path d="M37 174 L38 146 L42 146 L43 174 Z" fill=${`url(#${id}-hk)`} stroke="#B8860B" stroke-width="0.8" />
         <path d="M8 138 C10 150 30 152 40 150 C50 152 70 150 72 138" fill="none" stroke=${`url(#${id}-hk)`} stroke-width="3" />
@@ -243,8 +243,10 @@ export function hanoukiaFlames(ctx, tips, k = 0.5) {
   const n = hanouccaNight(eveningDate());
   if (!n) return null;
   const lit = [...tips.slice(8 - n, 8), tips[8]];
-  return html`<g>${lit.map(([x, y], i) => html`<g key=${i}>
-    <circle class="candle-glow" cx=${x} cy=${y - 5 * k * 2} r=${16 * k} fill=${`url(#${ctx.id}-glow)`} />
+  return html`<g>
+    <defs><radialGradient id=${`${ctx.id}-hglow`}><stop offset="0%" stop-color="#FFE9A0" stop-opacity="0.85" /><stop offset="100%" stop-color="#FFE9A0" stop-opacity="0" /></radialGradient></defs>
+    ${lit.map(([x, y], i) => html`<g key=${i}>
+    <circle class="candle-glow" cx=${x} cy=${y - 10 * k} r=${16 * k} fill=${`url(#${ctx.id}-hglow)`} />
     <g transform=${`translate(${x} ${y}) scale(${k})`}><g class="candle-flame" style=${{ animationDelay: `${-(i % 3) * 0.3}s` }}>
       <path d="M0 -24 C7 -14 7 -4 0 0 C-7 -4 -7 -14 0 -24 Z" fill="#FFB13B" />
       <path d="M0 -15 C3.6 -9 3.4 -3 0 -1 C-3.4 -3 -3.6 -9 0 -15 Z" fill="#FFF6C8" /></g></g>

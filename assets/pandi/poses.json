@@ -392,6 +392,19 @@
      ]
     }
    ]
+  },
+  "hanoukia": {
+   "layers": [
+    {
+     "name": "corps"
+    }
+   ],
+   "tete": {
+    "x": 49.19,
+    "y": 18.86,
+    "w": 35.68,
+    "rot": -6.3
+   }
   }
  },
  "coiffes": {
@@ -418,6 +431,9 @@
   },
   "pompier": {
    "ratio": 0.875
+  },
+  "hanoucca": {
+   "ratio": 1.286
   }
  },
  "lit": {
